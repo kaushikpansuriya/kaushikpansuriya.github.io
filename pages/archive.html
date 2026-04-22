@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>Archive | Your Name</title>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+	<link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<div class="page">
+
+  <a href="../index.html" class="back-link">
+    <svg viewBox="0 0 24 24"><polyline points="19 12 5 12"/><polyline points="12 5 5 12 12 19"/></svg>
+    Kaushik Pansuriya
+  </a>
+
+  <h1>All Projects</h1>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th class="hide-mobile">Technology</th>
+          <th>Built with</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody id="project-table">
+      </tbody>
+    </table>
+	<p style="margin-top:40px;">
+		This section shows a selection of projects I’ve worked on across different technologies.
+	</p>
+	<p style="margin-top:10px;">
+		Please note that I have worked on many more projects involving WordPress, WooCommerce, PHP frameworks, and other technologies. However, not all projects can be displayed here due to client confidentiality agreements and privacy policies.
+	</p>
+	<p style="margin-top:10px;">
+		If needed, I can share more details or relevant examples based on your specific requirements.
+	</p>	
+	</p>
+  </div>
+
+</div>
+
+<script>
+  // Cursor glow
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Project data
+  const projects = [
+	{
+      name: "weinort-laudenbach",
+      madeAt: "Wordpress",
+      tech: ["Wordpress", "Theme integration", "Theme customization"],
+      links: [{ label: "weinort-laudenbach.de", url: "https://weinort-laudenbach.de/" }]
+    },
+    {
+      name: "Himmerlands Pejsecenter",
+      madeAt: "Wordpress, ACF",
+      tech: ["Wordpress", "WooCommerce", "ACF (Advanced Custom Fields)"],
+      links: [{ label: "himmerlandspejsecenter.dk", url: "https://himmerlandspejsecenter.dk/" }]
+    },
+	{
+      name: "Nordic",
+      madeAt: "Wordpress, Elementor",
+	  tech: ["Wordpress", "WooCommerce", "Elementor builder", "Jetengine"],
+      links: [{ label: "nordic.nu", url: "https://nordic.nu/" }]
+    },
+	{
+      name: "The Element",
+      madeAt: "Wordpress, Gutenberg editor",
+      tech: ["Wordpress", "Gutenberg editor"],
+      links: [{ label: "theelement.dk", url: "https://theelement.dk/" }]
+    },
+	{
+      name: "Njord Recycle",
+      madeAt: "Wordpress, GraphQL API",
+      tech: ["Wordpress", "GraphQL API"],
+      links: [{ label: "njordrecycle.com", url: "https://njordrecycle.com/" }]
+    },
+	{
+      name: "Online Døre Vinduer",
+      madeAt: "Shopify",
+      tech: ["Shopify"],
+      links: [{ label: "online-doere-vinduer.dk", url: "http://online-doere-vinduer.dk/" }]
+    }
+  ];
+
+  // External link icon SVG
+  const extIcon = `<svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+
+  // Render table
+  const tbody = document.getElementById('project-table');
+
+  projects.forEach(p => {
+    const tr = document.createElement('tr');
+
+    // Project name
+    const tdName = document.createElement('td');
+    tdName.className = 'col-project';
+    if (p.url) {
+      tdName.innerHTML = `<a href="${p.url}" target="_blank" rel="noreferrer">${p.name} <span class="arrow">↗</span></a>`;
+    } else {
+      tdName.textContent = p.name;
+    }
+
+    // Made at
+    const tdMade = document.createElement('td');
+    tdMade.className = 'col-made hide-mobile';
+    tdMade.textContent = p.madeAt || '—';
+
+    // Built with
+    const tdTech = document.createElement('td');
+    tdTech.className = 'col-tech';
+    tdTech.innerHTML = `<div class="tech-list">${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}</div>`;
+
+    // Link
+    const tdLink = document.createElement('td');
+    tdLink.className = 'col-link';
+    if (p.links.length > 0) {
+      tdLink.innerHTML = p.links.map(l =>
+        `<a href="${l.url}" target="_blank" rel="noreferrer">${extIcon}${l.label}</a>`
+      ).join('<br>');
+    } else {
+      tdLink.innerHTML = '<span style="color:var(--navy-lighter)">—</span>';
+    }
+
+    tr.append(tdName, tdMade, tdTech, tdLink);
+    tbody.appendChild(tr);
+  });
+</script>
+</body>
+</html>
