@@ -1,263 +1,526 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-	<title>Wordpress developer</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link href="https://fonts.googleapis.com/css2?family=Calibre:wght@400;500;600&family=Inter:wght@300;400;500;600&family=SF+Mono:wght@400;500&display=swap" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-	<link href="css/style.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaushik Pansuriya — Blueprint</title>
+<meta name="description" content="Kaushik Pansuriya — Full-stack WordPress developer. Custom themes, plugins, WooCommerce, headless and Shopify builds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident craftsman showing his drawings — playful, precise, never loud.
+   IDEA: an architect's blueprint set for a website; every section is a drawing sheet that gets "built".
+   PICTURE: a drafted browser window with dimension lines that fills in to a finished site when you press Build.
+   COLOUR and TYPE: drafting paper by day, cyanotype blueprint by night; safety-yellow for "built", stamp red for approval. Archivo (wide) + JetBrains Mono for annotations.
+   LAYOUT: drawing sheets with title blocks, a stacked building cross-section for skills, a live load-test waterfall, a sign-off pad. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fb,#0b3480);--bg2:light-dark(#e8eef8,#0a2c6c);
+--ink:light-dark(#0b2350,#eef4ff);--soft:light-dark(#40598a,#b9cdf2);
+--line:light-dark(#2d5cb0,#d6e4ff);--grid:light-dark(rgba(45,92,176,.10),rgba(255,255,255,.07));
+--grid2:light-dark(rgba(45,92,176,.20),rgba(255,255,255,.14));
+--sheet:light-dark(#ffffff,#0d3a8c);--y:#ffcf1a;--yink:#1b1400;--red:#e5402a;
+--f1:light-dark(#d9e6fb,#1b55b5);--f2:light-dark(#b9d0f6,#2a68cc);--f3:light-dark(#0b2350,#eef4ff);
+--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Archivo',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+background-size:20px 20px,20px 20px,100px 100px,100px 100px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--sans);font-stretch:118%;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,50px);font-weight:750}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+.lede{color:var(--soft);max-width:62ch;margin-top:14px}
+.note{font:12.5px/1.4 var(--mono);color:var(--soft)}
+button{font:600 15px var(--sans);cursor:pointer;min-height:44px;border-radius:0;transition:transform .15s,background .2s}
+button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.btn{background:var(--ink);color:var(--bg);border:2px solid var(--ink);padding:10px 20px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;font-weight:650;min-height:46px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.yel{background:var(--y);color:var(--yink);border-color:var(--y)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--line)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 20px var(--sans);font-stretch:125%;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border:2px solid var(--line);display:grid;place-items:center;font:600 11px var(--mono);font-style:normal}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;padding:10px 12px;font-weight:550;font-size:15px;display:block}
+nav ul a:hover{background:var(--y);color:var(--yink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.hero h1{font-size:clamp(44px,6.6vw,92px);font-weight:800;font-stretch:125%;letter-spacing:-.01em}
+.hero h1 span{display:block;font-size:.42em;font-weight:500;font-stretch:100%;margin-top:14px;color:var(--soft);line-height:1.25}
+.hero .tag{font-size:19px;max-width:44ch;margin-top:22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border:1.5px solid var(--line)}
+.facts div{padding:12px 14px;border-inline-end:1.5px solid var(--line)}
+.facts div:last-child{border:0}
+.facts b{display:block;font-size:clamp(24px,3vw,34px);font-stretch:118%;line-height:1.1}
+.facts small{font-size:13px;color:var(--soft)}
+.draw{position:relative;aspect-ratio:600/460;width:100%}
+.draw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bp line,.bp rect,.bp circle,.bp path,.bp polyline{fill:none;stroke:var(--line);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.bp .dim{stroke-width:1;stroke-dasharray:none;opacity:.8}
+.bp text{fill:var(--line);font:11px var(--mono);stroke:none}
+.bp .stroke{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bp .fill{opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);stroke:none!important;transform-box:fill-box;transform-origin:center;transform:scale(.92)}
+.built .bp .fill{opacity:1;transform:none}
+.bp .f1{fill:var(--f1)!important}.bp .f2{fill:var(--f2)!important}.bp .f3{fill:var(--f3)!important}.bp .fy{fill:var(--y)!important}.bp .fr{fill:var(--red)!important}
+.built .bp .ann{opacity:.25}
+.bp .ann{transition:opacity .5s}
+.buildbar{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.toggle{display:inline-flex;border:2px solid var(--ink)}
+.toggle button{background:transparent;color:var(--ink);border:0;padding:8px 16px}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cross{position:fixed;pointer-events:none;z-index:30;inset:0;opacity:0;transition:opacity .2s}
+.cross.on{opacity:1}
+.cross .h,.cross .v{position:absolute;background:var(--line);opacity:.35}
+.cross .h{height:1px;left:0;right:0}.cross .v{width:1px;top:0;bottom:0}
+.cross .xy{position:absolute;font:11px var(--mono);background:var(--y);color:var(--yink);padding:2px 6px}
+
+/* sheets / projects */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.sheet{background:var(--sheet);border:1.5px solid var(--line);display:grid;grid-template-rows:auto auto;position:relative;transition:transform .3s,box-shadow .3s}
+.sheet:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--line)}
+.sheet .art{aspect-ratio:16/10;border-bottom:1.5px solid var(--line);position:relative;overflow:hidden}
+.sheet .art svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet:hover .bp .fill,.sheet:focus-within .bp .fill{opacity:1;transform:none}
+.sheet:hover .bp .ann,.sheet:focus-within .bp .ann{opacity:.2}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.tb>div{padding:14px 16px}
+.tb .meta{border-inline-start:1.5px solid var(--line);font:12px/1.7 var(--mono);color:var(--soft);white-space:nowrap}
+.tb h3 a{text-decoration:none}.tb h3 a:hover{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:4px}
+.tb p{color:var(--soft);font-size:15px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font:12px var(--mono);border:1px solid var(--line);padding:2px 8px}
+.nda{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border:2px solid var(--red);background:var(--sheet);padding:16px 20px;margin-bottom:28px}
+.nda .seal{border:2.5px solid var(--red);color:var(--red);font:800 13px var(--sans);font-stretch:125%;padding:6px 10px;transform:rotate(-6deg);white-space:nowrap}
+.nda p{font-size:16px}.nda p b{display:block;font-size:18px;margin-bottom:2px}
+@media(max-width:700px){.nda{grid-template-columns:minmax(0,1fr)}.nda .seal{justify-self:start}}
+.archive{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1.5px dashed var(--line);padding:18px 20px}
+
+/* building section */
+.bldg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:end}
+.stack{display:flex;flex-direction:column-reverse;gap:0}
+.floor{border:1.5px solid var(--line);border-bottom:0;padding:16px 18px;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;align-items:center;background:var(--sheet);transform:translateY(30px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,background .2s;cursor:default}
+.floor:first-child{border-bottom:1.5px solid var(--line)}
+.floor.in{transform:none;opacity:1}
+.floor:hover{background:var(--y);color:var(--yink)}
+.floor:hover .lvl{color:var(--yink)}
+.floor .lvl{font:12px/1.3 var(--mono);color:var(--soft)}
+.floor .lvl b{display:block;font:700 16px var(--sans);color:inherit;font-stretch:115%}
+.floor:hover .lvl b{color:var(--yink)}
+.floor .mats{display:flex;flex-wrap:wrap;gap:6px}
+.floor .mats span{border:1.5px solid currentColor;padding:3px 10px;font-weight:600;font-size:14.5px}
+.roof{height:0;border-left:min(46vw,330px) solid transparent;border-right:min(46vw,330px) solid transparent;border-bottom:44px solid var(--line);opacity:.9;margin:0 auto;width:0}
+.ground{height:10px;background:repeating-linear-gradient(-45deg,var(--line) 0 2px,transparent 2px 9px);border-top:2px solid var(--line)}
+
+/* lab */
+.lab{background:var(--bg2);border-block:1.5px solid var(--line)}
+.labgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;margin-top:30px}
+.switches{display:flex;flex-direction:column;gap:8px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);padding:10px 14px;text-align:start;width:100%}
+.sw small{display:block;font:12px var(--mono);color:var(--soft);font-weight:400}
+.sw .k{width:42px;height:24px;border:2px solid var(--ink);position:relative;flex:none;transition:background .2s}
+.sw .k::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:var(--ink);transition:transform .25s}
+.sw[aria-pressed=true] .k{background:var(--y)}
+.sw[aria-pressed=true] .k::after{transform:translateX(18px);background:var(--yink)}
+.readout{display:flex;gap:28px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.readout b{font-size:clamp(40px,6vw,72px);font-stretch:120%;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout small{display:block;font:12px var(--mono);color:var(--soft)}
+.gauge{width:84px;height:84px}
+.wf{border:1.5px solid var(--line);background:var(--sheet);padding:10px 0;font:12.5px var(--mono)}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 5em;gap:10px;align-items:center;padding:4px 14px}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ms{text-align:end;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{position:relative;height:14px}
+.bar{position:absolute;top:0;height:100%;background:var(--line);transition:left .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.bar.skip{opacity:.15;background:repeating-linear-gradient(-45deg,var(--line) 0 2px,transparent 2px 6px)}
+.row.doc .bar{background:var(--red)}
+
+/* log */
+.log{position:relative;margin-top:40px}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));border-top:2px solid var(--line);font:12px var(--mono);color:var(--soft)}
+.scale span{border-inline-start:1.5px solid var(--line);padding:6px 0 0 6px;height:30px}
+.spans{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:14px 0;margin-bottom:14px}
+.span{border:1.5px solid var(--line);background:var(--sheet);padding:16px 18px;position:relative}
+.span.now{background:var(--y);color:var(--yink);border-color:var(--y)}
+.span.now .lede,.span.now .note{color:#3d3300}
+.span h3{font-size:22px}
+.span .lede{margin-top:6px;font-size:15px}
+.live{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--mono)}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* sign off */
+.sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.pad{border:1.5px solid var(--line);background:var(--sheet);position:relative}
+.pad canvas{display:block;width:100%;height:220px;touch-action:none;cursor:crosshair}
+.pad .base{position:absolute;left:24px;right:24px;top:160px;border-top:1.5px dashed var(--line);pointer-events:none}
+.pad .base::before{content:"×";position:absolute;left:0;top:-30px;font:26px var(--mono);color:var(--line)}
+.pad .hint{position:absolute;left:24px;top:168px;pointer-events:none}
+.padbar{display:flex;gap:10px;padding:12px;border-top:1.5px solid var(--line);flex-wrap:wrap}
+.stamp{position:absolute;right:18px;top:18px;border:4px solid var(--red);color:var(--red);font:800 26px var(--sans);font-stretch:125%;padding:4px 14px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.stamp.on{opacity:.92;transform:rotate(-12deg) scale(1)}
+.contacts{display:grid;gap:10px;margin-top:26px}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--line);padding:12px 16px;background:var(--sheet);flex-wrap:wrap}
+.ct a{font-weight:650;text-decoration:none;overflow-wrap:anywhere}
+.ct .note{display:block}
+.copy{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:6px 14px;min-height:40px}
+footer{border-top:1.5px solid var(--line);padding:26px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:900px){
+.hero,.bldg,.sign,.labgrid{grid-template-columns:minmax(0,1fr)}
+.sheets{grid-template-columns:minmax(0,1fr)}
+nav ul{margin:0;width:100%;overflow-x:auto;flex-wrap:nowrap}
+nav ul a{white-space:nowrap}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.facts{grid-template-columns:minmax(0,1fr)}
+.facts div{border-inline-end:0;border-bottom:1.5px solid var(--line)}
+.tb{grid-template-columns:minmax(0,1fr)}.tb .meta{border-inline-start:0;border-top:1.5px solid var(--line)}
+.floor{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:7.5em minmax(0,1fr) 4.2em;padding:4px 10px}
+.spans .span{grid-column:1/-1!important}
+.scale span:nth-child(even){font-size:0}
+.buildbar{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bp .stroke{stroke-dashoffset:0}.floor{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>KP</i>Kaushik</a>
+    <ul>
+      <li><a href="#work">Drawings</a></li>
+      <li><a href="#structure">Structure</a></li>
+      <li><a href="#lab">Load test</a></li>
+      <li><a href="#log">Site log</a></li>
+      <li><a href="#sign">Sign off</a></li>
+    </ul>
+  </div>
+</nav>
 
-	<div class="cursor-glow" id="glow"></div>
+<div class="cross" id="cross" aria-hidden="true"><div class="h"></div><div class="v"></div><div class="xy"></div></div>
 
-	<div class="layout">
+<header class="band" id="top">
+  <div class="wrap hero" id="hero">
+    <div>
+      <h1>Kaushik Pansuriya<span>Full-stack WordPress developer. I draw the plan, then I build it fast.</span></h1>
+      <p class="tag">Custom themes and plugins, WooCommerce stores, API integrations, headless builds and Shopify — with speed, SEO and security in the foundations, not added later.</p>
+      <div class="cta">
+        <a class="btn yel" href="#sign">Start a project →</a>
+        <a class="btn ghost" href="#work">See the drawings</a>
+        <a class="btn ghost" href="https://kaushikpansuriya.github.io/resume/resume.pdf">Resume (PDF)</a>
+      </div>
+      <div class="facts">
+        <div><b>8+ yrs</b><small>building on WordPress</small></div>
+        <div><b>Since 2020</b><small>remote for Above Standard, Denmark</small></div>
+        <div><b>Open</b><small>to new opportunities</small></div>
+      </div>
+    </div>
+    <div>
+      <div class="draw" id="heroDraw">
+        <svg class="bp" viewBox="0 0 600 460" role="img" aria-label="Blueprint of a website that fills in when built">
+          <!-- fills (built state) -->
+          <rect class="fill f3" x="40" y="40" width="520" height="30"/>
+          <rect class="fill f1" x="40" y="70" width="520" height="36"/>
+          <rect class="fill f2" x="40" y="106" width="520" height="140"/>
+          <rect class="fill fy" x="70" y="200" width="110" height="28"/>
+          <rect class="fill f3" x="70" y="132" width="230" height="22"/>
+          <rect class="fill f3" x="70" y="164" width="170" height="10" opacity=".5"/>
+          <circle class="fill fr" cx="470" cy="176" r="48"/>
+          <rect class="fill f1" x="70" y="270" width="140" height="100"/>
+          <rect class="fill f1" x="230" y="270" width="140" height="100"/>
+          <rect class="fill f1" x="390" y="270" width="140" height="100"/>
+          <rect class="fill f2" x="70" y="270" width="140" height="58"/>
+          <rect class="fill fy" x="230" y="270" width="140" height="58"/>
+          <rect class="fill f2" x="390" y="270" width="140" height="58"/>
+          <rect class="fill f3" x="40" y="392" width="520" height="28"/>
+          <!-- strokes -->
+          <rect class="stroke" x="40" y="40" width="520" height="380"/>
+          <line class="stroke" x1="40" y1="70" x2="560" y2="70"/>
+          <circle class="stroke" cx="56" cy="55" r="5"/><circle class="stroke" cx="72" cy="55" r="5"/><circle class="stroke" cx="88" cy="55" r="5"/>
+          <rect class="stroke" x="160" y="48" width="280" height="14"/>
+          <line class="stroke" x1="40" y1="106" x2="560" y2="106"/>
+          <rect class="stroke" x="60" y="80" width="60" height="16"/>
+          <line class="stroke" x1="330" y1="88" x2="370" y2="88"/><line class="stroke" x1="385" y1="88" x2="425" y2="88"/><line class="stroke" x1="440" y1="88" x2="480" y2="88"/>
+          <rect class="stroke" x="500" y="80" width="44" height="16"/>
+          <line class="stroke" x1="40" y1="246" x2="560" y2="246"/>
+          <rect class="stroke" x="70" y="132" width="230" height="22"/>
+          <line class="stroke" x1="70" y1="170" x2="240" y2="170"/><line class="stroke" x1="70" y1="182" x2="210" y2="182"/>
+          <rect class="stroke" x="70" y="200" width="110" height="28"/>
+          <circle class="stroke" cx="470" cy="176" r="48"/>
+          <line class="stroke" x1="436" y1="142" x2="504" y2="210"/><line class="stroke" x1="504" y1="142" x2="436" y2="210"/>
+          <rect class="stroke" x="70" y="270" width="140" height="100"/><rect class="stroke" x="230" y="270" width="140" height="100"/><rect class="stroke" x="390" y="270" width="140" height="100"/>
+          <line class="stroke" x1="70" y1="328" x2="210" y2="328"/><line class="stroke" x1="230" y1="328" x2="370" y2="328"/><line class="stroke" x1="390" y1="328" x2="530" y2="328"/>
+          <line class="stroke" x1="82" y1="344" x2="170" y2="344"/><line class="stroke" x1="242" y1="344" x2="330" y2="344"/><line class="stroke" x1="402" y1="344" x2="490" y2="344"/>
+          <line class="stroke" x1="40" y1="392" x2="560" y2="392"/>
+          <!-- annotations -->
+          <g class="ann">
+            <line class="dim" x1="40" y1="20" x2="560" y2="20"/><line class="dim" x1="40" y1="14" x2="40" y2="26"/><line class="dim" x1="560" y1="14" x2="560" y2="26"/>
+            <text x="300" y="15" text-anchor="middle">1440 px · fluid</text>
+            <line class="dim" x1="580" y1="106" x2="580" y2="246"/><line class="dim" x1="574" y1="106" x2="586" y2="106"/><line class="dim" x1="574" y1="246" x2="586" y2="246"/>
+            <text x="590" y="180" transform="rotate(90 590 180)" text-anchor="middle">hero · LCP &lt; 2.5s</text>
+            <polyline class="dim" points="180,214 205,236 250,236"/><text x="254" y="239">CTA → checkout</text>
+            <polyline class="dim" points="530,300 575,300"/><text x="470" y="262">product grid · WooCommerce</text>
+            <text x="44" y="446">SHEET A-00 · HOME · SCALE 1:4</text>
+            <text x="556" y="446" text-anchor="end">DRAWN BY K.P.</text>
+          </g>
+        </svg>
+      </div>
+      <div class="buildbar">
+        <span class="note">Press B, or</span>
+        <div class="toggle" role="group" aria-label="Drawing state">
+          <button type="button" id="tPlan" aria-pressed="true">Plan</button>
+          <button type="button" id="tBuild" aria-pressed="false">Build</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
 
-	  <!-- ═══ LEFT PANEL ═══════════════════════════════════ -->
-	  <aside class="left-panel">
-		<div class="left-top">
-			<h1>Kaushik Pansuriya</h1>
-			<h2>Full stack wordpress developer</h2>
-			<p>Full-stack WordPress developer with 8+ years of experience in custom theme and plugin development, WooCommerce, API integrations, and performance optimization, delivering scalable, secure, and user-friendly websites.</p>
-			<div class="custom-contact-info-cls">
-				<a href="tel:8460409790">
-					<i class="fa-solid fa-phone"></i> +91 8460409790
-				</a><br>
-				<a href="mailto:kaushikpansuriya.kp@gmail.com">
-					<i class="fa-solid fa-envelope"></i> kaushikpansuriya.kp@gmail.com
-				</a>
-			</div> 	
-			<nav class="nav">
-				<div class="nav-item active" data-section="about">
-				  <div class="nav-line"></div>
-				  <span class="nav-label">About</span>
-				</div>
-				<div class="nav-item" data-section="experience">
-				  <div class="nav-line"></div>
-				  <span class="nav-label">Experience</span>
-				</div>
-				<div class="nav-item" data-section="projects">
-				  <div class="nav-line"></div>
-				  <span class="nav-label">Projects</span>
-				</div>
-			</nav>
-		</div>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>The drawings</h2><p class="lede">A few public examples, each built a different way. Hover a sheet to see it built.</p></div>
+      <a class="btn ghost" href="https://kaushikpansuriya.github.io/pages/archive.html">Full project archive →</a>
+    </div>
+    <div class="nda" role="note">
+      <span class="seal">UNDER NDA</span>
+      <p><b>These are just a few demo websites.</b>Most of my client projects are protected by NDA (non-disclosure agreement), so I can't show them publicly. If you'd like to see more work similar to your project, contact me and I'll share relevant examples privately.</p>
+      <a class="btn yel" href="#sign">Ask to see more →</a>
+    </div>
+    <div class="sheets" id="sheets"></div>
+    <div class="archive">
+      <p><b>More in the archive:</b> designed in Figma, built in WordPress with custom themes, plugins and WooCommerce — optimised for performance, SEO and scalability.</p>
+      <a class="btn" href="https://kaushikpansuriya.github.io/pages/archive.html">Open archive</a>
+    </div>
+  </div>
+</section>
 
-		<div class="socials">
-		  <!-- LinkedIn -->
-		  <a href="https://www.linkedin.com/in/kaushik-pansuriya-4b80aa158" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-			<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-		  </a>
-		</div>
-	  </aside>
+<section class="band" id="structure">
+  <div class="wrap bldg">
+    <div>
+      <h2>How my sites are built, floor by floor</h2>
+      <p class="lede">Each layer rests on the one under it. A fast storefront starts with clean PHP and a well-indexed database, long before anyone sees the design.</p>
+      <p class="note" style="margin-top:18px">Hover a floor to light it up.</p>
+    </div>
+    <div>
+      <div class="roof" aria-hidden="true"></div>
+      <div class="stack" id="stack"></div>
+      <div class="ground" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
 
-	  <!-- ═══ RIGHT PANEL ════════════════════════════════════ -->
-	  <main class="right-panel">
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>Load test: make this store fast</h2>
+    <p class="lede">A typical WooCommerce product page, before optimisation. Switch on the fixes I apply on real projects and watch the waterfall shrink.</p>
+    <div class="labgrid">
+      <div class="switches" id="switches"></div>
+      <div>
+        <div class="readout">
+          <div><small>Fully loaded</small><b id="tTotal">0.0s</b></div>
+          <div><small>Page weight</small><b id="tWeight" style="font-size:clamp(28px,3.6vw,44px)">0 KB</b></div>
+          <svg class="gauge" viewBox="0 0 84 84" aria-label="Speed score"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--grid2)" stroke-width="8"/><circle id="gArc" cx="42" cy="42" r="34" fill="none" stroke="var(--y)" stroke-width="8" stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 42 42)" style="transition:stroke-dashoffset .6s"/><text id="gNum" x="42" y="48" text-anchor="middle" fill="currentColor" style="font:700 20px var(--sans)">0</text></svg>
+        </div>
+        <div class="wf" id="wf" role="img" aria-label="Request waterfall"></div>
+        <p class="note" style="margin-top:10px">A simplified simulation to show the idea; real numbers depend on hosting, theme and plugins.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-		<!-- ABOUT -->
-		<section id="about">
-			<div class="section-label">About</div>
-			<p>
-				I am a highly skilled Full-Stack WordPress Developer with over 8 years of experience in building, customizing, and optimizing websites across diverse industries. Having worked with multiple companies, I bring strong practical expertise and a deep understanding of modern web development standards.
-			</p>
-			<p>
-				I specialize in developing custom WordPress themes and plugins, as well as creating robust WooCommerce solutions tailored to business needs. My experience spans both front-end and back-end development, allowing me to deliver complete, scalable, and high-performance websites.
-			</p>
-			<p>
-				I have a strong focus on website performance optimization, SEO best practices, and security, ensuring that every project is fast, reliable, and user-friendly. I am also experienced in integrating third-party APIs, payment gateways, and complex custom functionalities.
-			</p>
-			<p>
-				I enjoy working collaboratively with cross-functional teams and clients, translating requirements into effective and efficient web solutions. My goal is always to deliver clean, maintainable code and create seamless digital experiences.
-			</p>
-			<p>
-				I am passionate about continuous learning and always strive to stay updated with the latest technologies and industry trends. I am currently open to new opportunities where I can contribute my technical expertise and bring innovative ideas to impactful projects.
-			</p>
-		</section>
+<section class="band" id="log">
+  <div class="wrap">
+    <h2>Site log</h2>
+    <p class="lede">From theme tweaks to running full builds for a Danish agency.</p>
+    <div class="log">
+      <div class="spans">
+        <div class="span" style="grid-column:1/5">
+          <p class="note">06/2016 – 05/2020</p>
+          <h3>Senior WordPress Developer, 99plugin Infotech</h3>
+          <p class="lede">Where it started: theme customisation, plugin integration, WooCommerce setups and front-end work. Grew into senior WordPress developer.</p>
+        </div>
+        <div class="span now" style="grid-column:5/12">
+          <p class="note"><span class="live">ON SITE NOW</span> · 06/2020 – present · Remote, Denmark</p>
+          <h3>Senior WordPress Developer, Above Standard</h3>
+          <p class="lede">Building and maintaining scalable WordPress and WooCommerce solutions: custom themes and plugins, payment systems and API integrations.</p>
+        </div>
+      </div>
+      <div class="scale" id="scale"></div>
+    </div>
+  </div>
+</section>
 
-		<!-- EXPERIENCE -->
-		<section id="experience">
-		  <div class="section-label">Professional Experience</div>
+<section class="band" id="sign" style="background:var(--bg2);border-top:1.5px solid var(--line)">
+  <div class="wrap sign">
+    <div>
+      <h2>Sign off the plan</h2>
+      <p class="lede">Every build starts with a signature. Sign the sheet, then send me a line about what you want built — a store, a plugin, a headless front end or a rescue job on a slow site. I work closely with designers, clients and teams from first sketch to launch.</p>
+      <div class="contacts">
+        <div class="ct"><div><span class="note">Email</span><a href="mailto:kaushikpansuriya.kp@gmail.com">kaushikpansuriya.kp@gmail.com</a></div><button class="copy" type="button" data-copy="kaushikpansuriya.kp@gmail.com">Copy</button></div>
+        <div class="ct"><div><span class="note">Phone</span><a href="tel:+918460409790">+91 8460409790</a></div><button class="copy" type="button" data-copy="+918460409790">Copy</button></div>
+        <div class="ct"><div><span class="note">LinkedIn</span><a href="https://www.linkedin.com/in/kaushik-pansuriya-4b80aa158">in/kaushik-pansuriya</a></div><a class="copy" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.linkedin.com/in/kaushik-pansuriya-4b80aa158">Open</a></div>
+      </div>
+    </div>
+    <div class="pad">
+      <canvas id="pad" aria-label="Signature pad: draw with mouse or finger"></canvas>
+      <div class="base"></div>
+      <p class="hint note" id="hint">Client signature</p>
+      <div class="stamp" id="stamp">APPROVED</div>
+      <div class="padbar">
+        <button class="btn yel" type="button" id="approve" disabled style="opacity:.5">Approve plan</button>
+        <button class="btn ghost" type="button" id="clear">Clear</button>
+        <p class="note" id="padMsg" style="align-self:center" aria-live="polite">Draw anywhere above.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-		  <div class="experience-item">
-			<div class="exp-date">06/2020 — Present</div>
-			<div>
-			  <div class="exp-role">
-				<a href="JavaScript:void(0);">Senior WordPress Developer · Above Standard (Denmark Remote)</a>
-			  </div>
-			  <p class="exp-desc">
-				Working as a Senior WordPress Developer, I am responsible for building and maintaining scalable WordPress and WooCommerce solutions. My role includes developing custom themes and plugins, optimizing website performance, and implementing complex functionalities such as API integrations and payment systems.
-			  </p>
-			  <p class="exp-desc">
-				I collaborate closely with cross-functional teams to deliver high-quality, user-friendly, and secure web applications, ensuring best practices in code quality, SEO, and performance optimization.
-			  </p>
-			  <div class="tags">
-				<span class="tag">WordPress Development </span>
-				<span class="tag">Woocommerce</span>
-				<span class="tag">Page builder</span>
-				<span class="tag">Payment integration</span>
-				<span class="tag">Shopify</span>
-				<span class="tag">PHP, My sql</span>
-				<span class="tag">Github</span>
-				<span class="tag">GraphQL</span>
-				<span class="tag">REST APIs</span>
-				<span class="tag">Html, CSS</span>
-				<span class="tag">JQuery, Javascript, Ajax</span>
-				<span class="tag">Laravel, Codeigniter</span>
-			  </div>
-			</div>
-		  </div>
+<footer>
+  <div class="wrap">
+    <p class="note">© <span id="yr"></span> Kaushik Pansuriya · Drawn and built by hand</p>
+    <p class="note"><a href="https://kaushikpansuriya.github.io/resume/resume.pdf">Full resume (PDF)</a> · <a href="https://kaushikpansuriya.github.io/pages/archive.html">Project archive</a> · <a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
 
-		  <div class="experience-item">
-			<div class="exp-date">06/2016 — 05/2020</div>
-			<div>
-			  <div class="exp-role">
-				<a href="JavaScript:void(0);">Senior Wordpress Developer · 99plugin Infotech</a>
-			  </div>
-			  <p class="exp-desc">
-				Started my career as a WordPress Developer, where I gained strong foundational experience in developing and customizing WordPress websites. I worked on theme customization, plugin integration, and basic WooCommerce setups, while also handling front-end development tasks.
-			  </p>
-			  <p class="exp-desc">
-				During this period, I developed a solid understanding of web development best practices, including responsive design, performance optimization, and debugging. I collaborated with team members to deliver functional, user-friendly websites and built a strong base for advanced full-stack development.
-			  </p>
-			  <div class="tags">
-				<span class="tag">WordPress Development </span>
-				<span class="tag">Woocommerce</span>
-				<span class="tag">Page builder</span>
-				<span class="tag">Payment integration</span>
-				<span class="tag">PHP, My sql</span>
-				<span class="tag">Html, CSS</span>
-				<span class="tag">JQuery, Javascript, Ajax</span>
-			  </div>
-			</div>
-		  </div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
 
-		  <a href="/resume/resume.pdf" target="_blank" class="resume-link">
-			View Full Resume <span>→</span>
-		  </a>
-		</section>
+/* hero build toggle */
+const hero=$('#heroDraw'),tP=$('#tPlan'),tB=$('#tBuild');
+const setBuilt=b=>{hero.classList.toggle('built',b);tP.setAttribute('aria-pressed',!b);tB.setAttribute('aria-pressed',b)};
+tP.onclick=()=>setBuilt(false);tB.onclick=()=>setBuilt(true);
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='b'&&!/input|textarea/i.test(e.target.tagName))setBuilt(!hero.classList.contains('built'))});
+setTimeout(()=>setBuilt(true),reduce?0:2600);
 
-		<!-- PROJECTS -->
-		<section id="projects">
-			<div class="section-label">Projects</div>
+/* crosshair cursor over hero */
+const cross=$('#cross'),hEl=cross.querySelector('.h'),vEl=cross.querySelector('.v'),xy=cross.querySelector('.xy');
+if(matchMedia('(pointer:fine)').matches){
+  const top=$('#top');
+  top.addEventListener('pointermove',e=>{cross.classList.add('on');hEl.style.top=e.clientY+'px';vEl.style.left=e.clientX+'px';xy.style.left=(e.clientX+12)+'px';xy.style.top=(e.clientY+12)+'px';xy.textContent='x '+Math.round(e.pageX)+'  y '+Math.round(e.pageY)});
+  top.addEventListener('pointerleave',()=>cross.classList.remove('on'));
+}
 
-			<div class="project-item">
-				<div>
-				  <img src="images/project-img.png" width="130" height="80" />
-				</div>
-				<div>
-				  <div class="project-name"><a href="#">Nordic (https://nordic.nu/) (Wordpress, Woocommerce, Elementor builde)</a></div>
-				  <p class="project-desc">
-					Developed and maintained a WordPress website using WooCommerce and Elementor. Worked on customizing the theme, implementing eCommerce functionality, and improving the overall user experience.
-				  </p>
-				  <div class="tags">
-					<span class="tag">Wordpress</span>
-					<span class="tag">Woocommerce</span>
-					<span class="tag">Elementor builder</span>
-					<span class="tag">Jetengine</span>
-					<span class="tag">More plugins</span>
-				  </div>
-				</div>
-			</div>
-			<div class="project-item">
-				<div>
-				  <img src="images/project-img.png" width="130" height="80" />
-				</div>
-				<div>
-				  <div class="project-name"><a href="#">TrykpNu (https://xn--trykp-qra.nu/) (Wordpress Gutenberg Editor)</a></div>
-				  <p class="project-desc">
-					Developed a WordPress website using the default Gutenberg editor, focusing on a lightweight and flexible content structure. Implemented core WordPress features along with selected plugins to extend functionality based on project requirements.
-				  </p>
-				  <div class="tags">
-					<span class="tag">Wordpress</span>
-					<span class="tag">Gutenberg editor</span>
-					<span class="tag">More plugins</span>
-				  </div>
-				</div>
-			</div>
-			<div class="project-item">
-				<div>
-				  <img src="images/project-img.png" width="130" height="80" />
-				</div>
-				<div>
-				  <div class="project-name"><a href="#">Njord Recycle (https://njordrecycle.com/) (Frontend React.js, Backend Wordpress Graph QL API)</a></div>
-				  <p class="project-desc">
-					Developed a headless website using React.js for the frontend and WordPress as the backend, leveraging the GraphQL API for efficient data fetching.
-				  </p>
-				  <div class="tags">
-					<span class="tag">Wordpress</span>
-					<span class="tag">React.js</span>
-					<span class="tag">GraphQL API</span>
-					<span class="tag">More plugins</span>
-				  </div>
-				</div>
-			</div>
-			<div class="project-item">
-				<div>
-				  <img src="images/project-img.png" width="130" height="80" />
-				</div>
-				<div>
-				  <div class="project-name"><a href="#">Online Døre Vinduer (http://online-doere-vinduer.dk/) (Shopify)</a></div>
-				  <p class="project-desc">
-					Developed a fully functional Shopify eCommerce website with a focus on performance, user experience, and conversion optimization. Customized the theme using Liquid, HTML, CSS, and JavaScript to create a responsive and visually appealing design.
-				  </p>
-				  <div class="tags">
-					<span class="tag">Shopify</span>
-					<span class="tag">ECommerce</span>
-					<span class="tag">More Apps</span>
-				  </div>
-				</div>
-			</div>
-		  
-			<a href="pages/archive.html" class="resume-link">
-				View Full Project <span>→</span>
-			</a>
-		</section>
+/* project sheets */
+const art={
+shop:`<rect class="fill f3" x="20" y="16" width="280" height="18"/><rect class="fill f2" x="20" y="34" width="280" height="50"/>
+${[0,1,2,3].map(i=>`<rect class="fill ${i==1?'fy':'f1'}" x="${20+i*71}" y="96" width="62" height="54"/>`).join('')}
+<rect class="fill fr" x="252" y="160" width="48" height="18"/>
+<rect class="stroke" x="20" y="16" width="280" height="168"/><line class="stroke" x1="20" y1="34" x2="300" y2="34"/><line class="stroke" x1="20" y1="84" x2="300" y2="84"/>
+${[0,1,2,3].map(i=>`<rect class="stroke" x="${20+i*71}" y="96" width="62" height="54"/><line class="stroke" x1="${26+i*71}" y1="160" x2="${70+i*71}" y2="160"/>`).join('')}
+<rect class="stroke" x="252" y="160" width="48" height="18"/>
+<g class="ann"><text x="24" y="196">GRID 4-COL · JETENGINE LISTINGS</text><circle class="dim" cx="290" cy="25" r="5"/><text x="232" y="12">cart</text></g>`,
+blog:`<rect class="fill f3" x="70" y="16" width="180" height="14"/><rect class="fill f2" x="70" y="40" width="180" height="56"/>
+<rect class="stroke" x="40" y="10" width="240" height="176"/><rect class="stroke" x="70" y="16" width="180" height="14"/><rect class="stroke" x="70" y="40" width="180" height="56"/>
+${[0,1,2,3,4,5].map(i=>`<line class="stroke" x1="70" y1="${110+i*12}" x2="${i%3==2?200:250}" y2="${110+i*12}"/>`).join('')}
+<g class="ann"><line class="dim" x1="70" y1="6" x2="250" y2="6"/><text x="160" y="4" text-anchor="middle">720 · readable measure</text><text x="44" y="198">GUTENBERG BLOCKS · MINIMAL PLUGINS</text></g>`,
+headless:`<rect class="fill fy" x="20" y="60" width="80" height="70"/><rect class="fill f2" x="120" y="75" width="80" height="40"/><rect class="fill f3" x="220" y="60" width="80" height="70"/>
+<rect class="stroke" x="20" y="60" width="80" height="70"/><rect class="stroke" x="120" y="75" width="80" height="40"/><rect class="stroke" x="220" y="60" width="80" height="70"/>
+<line class="stroke" x1="100" y1="95" x2="120" y2="95"/><line class="stroke" x1="200" y1="95" x2="220" y2="95"/>
+<text x="60" y="99" text-anchor="middle" class="lbl">React</text><text x="160" y="99" text-anchor="middle" class="lbl">GraphQL</text><text x="260" y="99" text-anchor="middle" class="lbl">WP</text>
+<g class="ann"><text x="20" y="48">FRONT END</text><text x="220" y="48">CMS / BACKEND</text><text x="20" y="160">DECOUPLED · API-FIRST</text></g>`,
+shopify:`<rect class="fill f1" x="24" y="24" width="140" height="140"/><rect class="fill f3" x="184" y="30" width="110" height="14"/><rect class="fill fy" x="184" y="120" width="110" height="26"/>
+<rect class="stroke" x="14" y="14" width="292" height="170"/><rect class="stroke" x="24" y="24" width="140" height="140"/>
+<line class="stroke" x1="24" y1="24" x2="164" y2="164"/><line class="stroke" x1="164" y1="24" x2="24" y2="164"/>
+<rect class="stroke" x="184" y="30" width="110" height="14"/>${[0,1,2].map(i=>`<line class="stroke" x1="184" y1="${62+i*12}" x2="${i==2?250:294}" y2="${62+i*12}"/>`).join('')}
+<rect class="stroke" x="184" y="120" width="110" height="26"/>
+<g class="ann"><text x="186" y="164">ADD TO CART · CRO</text><text x="18" y="198">LIQUID THEME · CUSTOMISED</text></g>`};
+const projects=[
+{n:'Nordic',u:'https://nordic.nu',d:'nordic.nu',a:'shop',s:'A-01',t:'WooCommerce + Elementor shop with a customised theme and eCommerce features, listings powered by JetEngine.',c:['WooCommerce','Elementor','JetEngine']},
+{n:'TrykpNu',u:'https://xn--trykp-qra.nu/',d:'trykpå.nu',a:'blog',s:'A-02',t:'A lightweight site on the default Gutenberg editor, extended only with carefully chosen plugins.',c:['Gutenberg','WordPress','Performance']},
+{n:'Njord Recycle',u:'https://njordrecycle.com',d:'njordrecycle.com',a:'headless',s:'A-03',t:'Headless build: React.js front end talking to a WordPress backend through a GraphQL API.',c:['React','GraphQL','Headless WP']},
+{n:'Online Døre Vinduer',u:'http://online-doere-vinduer.dk/',d:'online-doere-vinduer.dk',a:'shopify',s:'A-04',t:'Shopify store with a customised Liquid theme, tuned for performance and conversion.',c:['Shopify','Liquid','CRO']}];
+$('#sheets').innerHTML=projects.map(p=>`<article class="sheet">
+<div class="art"><svg class="bp" viewBox="0 0 320 205" aria-hidden="true">${art[p.a]}</svg></div>
+<div class="tb"><div><h3><a href="${p.u}">${p.n} ↗</a></h3><p>${p.t}</p><div class="chips">${p.c.map(x=>`<span>${x}</span>`).join('')}</div></div>
+<div class="meta">SHEET ${p.s}<br>${p.d}<br>STATUS: LIVE</div></div></article>`).join('');
+document.querySelectorAll('.lbl').forEach(t=>{t.style.font='600 12px var(--sans)'});
 
-		<!-- FOOTER -->
-		<footer>
-		  <p>
-			Designed in Figma and developed in WordPress using custom themes, plugins, and WooCommerce. Optimized for performance, SEO, and scalability.
-		  </p>
-		</footer>
+/* building floors (bottom to top) */
+const floors=[
+{l:'Foundation',s:'L0',m:['PHP','MySQL']},
+{l:'Frameworks',s:'L1',m:['WordPress','Laravel','CodeIgniter']},
+{l:'Commerce',s:'L2',m:['WooCommerce','Shopify','Payment integration']},
+{l:'Connections',s:'L3',m:['REST APIs','GraphQL','AJAX']},
+{l:'Interface',s:'L4',m:['HTML / CSS','JavaScript','jQuery','Page builders']},
+{l:'Workflow',s:'L5',m:['GitHub','Figma to WP']}];
+$('#stack').innerHTML=floors.map((f,i)=>`<div class="floor" style="transition-delay:${i*110}ms"><div class="lvl">${f.s}<b>${f.l}</b></div><div class="mats">${f.m.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.floor').forEach(f=>f.classList.add('in'));io.unobserve(e.target)}}),{threshold:.25});
+io.observe($('#stack'));
 
-	  </main>
-	</div>
+/* timeline scale */
+$('#scale').innerHTML=Array.from({length:11},(_,i)=>`<span>${2016+i}</span>`).join('');
 
-	<script>
-	  // Cursor glow
-	  const glow = document.getElementById('glow');
-	  document.addEventListener('mousemove', e => {
-		glow.style.left = e.clientX + 'px';
-		glow.style.top = e.clientY + 'px';
-	  });
+/* load test */
+const fixes=[
+{k:'cache',n:'Page cache',d:'serve HTML from cache'},
+{k:'obj',n:'Object cache',d:'Redis for DB queries'},
+{k:'img',n:'WebP + resize',d:'right-sized images'},
+{k:'lazy',n:'Lazy-load',d:'below-fold media waits'},
+{k:'min',n:'Minify + defer',d:'CSS/JS combined, deferred'},
+{k:'cdn',n:'CDN',d:'assets from the edge'}];
+const on={};
+$('#switches').innerHTML=fixes.map(f=>`<button class="sw" type="button" aria-pressed="false" data-k="${f.k}"><span>${f.n}<small>${f.d}</small></span><span class="k"></span></button>`).join('');
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{on[b.dataset.k]=!on[b.dataset.k];b.setAttribute('aria-pressed',!!on[b.dataset.k]);run()});
+const BASE=6200;
+const run=()=>{
+  const cdn=on.cdn?.55:1;
+  let ttfb=1150; if(on.obj)ttfb*=.55; if(on.cache)ttfb=140;
+  const req=[{n:'document.html',t:ttfb,kb:68,start:0,doc:1}];
+  const d0=ttfb;
+  const css=on.min?[{n:'style.min.css',t:180,kb:42}]:[{n:'theme.css',t:320,kb:96},{n:'woocommerce.css',t:280,kb:74},{n:'builder.css',t:300,kb:88}];
+  const js=on.min?[{n:'app.min.js (defer)',t:260,kb:110,defer:1}]:[{n:'jquery.js',t:340,kb:90},{n:'plugins.js',t:520,kb:240},{n:'cart-fragments.js',t:380,kb:60}];
+  let cssEnd=d0;css.forEach((r,i)=>{r.start=d0+(on.min?0:i*40);r.t*=cdn;cssEnd=Math.max(cssEnd,r.start+r.t);req.push(r)});
+  let jsEnd=cssEnd;js.forEach((r,i)=>{r.start=r.defer?d0:cssEnd+i*60;r.t*=cdn;if(!r.defer)jsEnd=Math.max(jsEnd,r.start+r.t);req.push(r)});
+  const hero={n:on.img?'hero.webp':'hero.jpg',t:(on.img?420:1500)*cdn,kb:on.img?110:1450,start:cssEnd};req.push(hero);
+  for(let i=1;i<=4;i++){const r={n:`gallery-${i}${on.img?'.webp':'.jpg'}`,t:(on.img?260:820)*cdn,kb:on.img?55:620,start:jsEnd+i*70};if(on.lazy){r.skip=1}req.push(r)}
+  const total=Math.max(...req.filter(r=>!r.skip).map(r=>r.start+r.t));
+  const kb=req.filter(r=>!r.skip).reduce((a,r)=>a+r.kb,0);
+  const score=Math.max(8,Math.min(99,Math.round(100-(total-700)/62)));
+  $('#wf').innerHTML=req.map(r=>`<div class="row${r.doc?' doc':''}"><span class="nm">${r.n}</span><div class="track"><div class="bar${r.skip?' skip':''}" style="left:${r.start/BASE*100}%;width:${Math.max(.6,r.t/BASE*100)}%"></div></div><span class="ms">${r.skip?'lazy':Math.round(r.t)+'ms'}</span></div>`).join('');
+  $('#tTotal').textContent=(total/1000).toFixed(1)+'s';
+  $('#tWeight').textContent=kb>=1000?(kb/1000).toFixed(1)+' MB':kb+' KB';
+  $('#gNum').textContent=score;
+  $('#gArc').style.strokeDashoffset=213.6*(1-score/100);
+  $('#gArc').style.stroke=score>=90?'#2fbf71':score>=50?'var(--y)':'var(--red)';
+};
+run();
 
-	  // Active nav on scroll
-	  const sections = document.querySelectorAll('section');
-	  const navItems = document.querySelectorAll('.nav-item');
+/* signature pad */
+const cv=$('#pad'),ctx=cv.getContext('2d');let drawing=false,len=0,last=null;
+const size=()=>{const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.scale(dpr,dpr);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=2.6;len=0;$('#hint').style.opacity=1;setApprove(false)};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const ap=$('#approve'),stamp=$('#stamp'),msg=$('#padMsg');
+const setApprove=v=>{ap.disabled=!v;ap.style.opacity=v?1:.5};
+cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);$('#hint').style.opacity=0;stamp.classList.remove('on')});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle=getComputedStyle(document.body).color;ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();len+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p;if(len>60)setApprove(true)});
+addEventListener('pointerup',()=>drawing=false);
+ap.onclick=()=>{stamp.classList.add('on');msg.textContent='Plan approved. Email me and we start drawing.'};
+$('#clear').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);len=0;setApprove(false);stamp.classList.remove('on');$('#hint').style.opacity=1;msg.textContent='Draw anywhere above.'};
 
-	  const observer = new IntersectionObserver(entries => {
-		entries.forEach(entry => {
-		  if (entry.isIntersecting) {
-			navItems.forEach(n => n.classList.remove('active'));
-			const id = entry.target.id;
-			const match = document.querySelector(`.nav-item[data-section="${id}"]`);
-			if (match) match.classList.add('active');
-		  }
-		});
-	  }, { threshold: 0.5 });
-
-	  sections.forEach(s => observer.observe(s));
-
-	  // Smooth scroll on nav click
-	  navItems.forEach(item => {
-		item.addEventListener('click', () => {
-		  const id = item.dataset.section;
-		  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-		});
-	  });
-	</script>
+/* copy buttons */
+document.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1800)});
+}
+</script>
 </body>
 </html>
